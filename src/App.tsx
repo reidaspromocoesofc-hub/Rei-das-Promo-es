@@ -17,6 +17,7 @@ import { ComparisonSection } from './components/ComparisonSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { NotFoundPage } from './components/NotFoundPage';
 import { ReviewReader } from './components/ReviewReader';
 
 const SAVED_STORAGE_KEY = 'rdp_saved_reviews_v1';
@@ -25,7 +26,8 @@ type RouteState =
   | { view: 'home' }
   | { view: 'review'; slug: string }
   | { view: 'author' }
-  | { view: 'category'; slug: string };
+  | { view: 'category'; slug: string }
+  | { view: 'notfound' };
 
 function parseHashRoute(): RouteState {
   const hash = window.location.hash;
@@ -39,6 +41,10 @@ function parseHashRoute(): RouteState {
   if (hash.startsWith('#/categoria/')) {
     const slug = decodeURIComponent(hash.replace('#/categoria/', '').trim());
     if (slug) return { view: 'category', slug };
+  }
+  // Qualquer outro endereço (link antigo/removido) cai na página 404.
+  if (hash && hash !== '#' && hash !== '#/') {
+    return { view: 'notfound' };
   }
   return { view: 'home' };
 }
@@ -103,6 +109,8 @@ export default function App() {
     } else if (activeCategoryMeta) {
       const count = REVIEWS.filter((r) => r.category === activeCategoryMeta.name).length;
       applyCategorySeo(activeCategoryMeta, count);
+    } else if (route.view === 'notfound' || (route.view === 'review' && !activeReview) || (route.view === 'category' && !activeCategoryMeta)) {
+      // Página 404: título e noindex são definidos pelo NotFoundPage.
     } else {
       applyHomeSeo(REVIEWS.length);
     }
@@ -231,6 +239,13 @@ export default function App() {
             onOpenReview={handleOpenReview}
             onOpenCategory={handleOpenCategory}
             onToggleSave={handleToggleSave}
+          />
+        ) : route.view === 'notfound' ||
+          (route.view === 'review' && !activeReview) ||
+          (route.view === 'category' && !activeCategoryMeta) ? (
+          <NotFoundPage
+            onNavigateHome={handleNavigateHome}
+            onOpenCategory={handleOpenCategory}
           />
         ) : activeCategoryMeta ? (
           <CategoryPage
