@@ -5,29 +5,26 @@ import { SITE_CONFIG } from '../data/site';
 interface HeaderProps {
   onNavigateHome: () => void;
   onJumpToSection: (sectionId: string) => void;
+  onOpenAuthor: () => void;
   onOpenCommunity: () => void;
-  isReaderOpen: boolean;
+  isSubPageOpen: boolean;
 }
-
-const NAV_ITEMS = [
-  { label: 'Reviews', target: 'catalogo' },
-  { label: 'Achadinhos', target: 'catalogo-achadinhos' },
-  { label: 'Comparativo', target: 'comparativo' },
-  { label: 'Comunidade', target: 'comunidade' },
-] as const;
 
 export function Header({
   onNavigateHome,
   onJumpToSection,
+  onOpenAuthor,
   onOpenCommunity,
-  isReaderOpen,
+  isSubPageOpen,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleLinkClick = (target: string) => {
-    setMobileOpen(false);
-    onJumpToSection(target);
-  };
+  const navActions = [
+    { label: 'Reviews', onClick: () => onJumpToSection('catalogo') },
+    { label: 'Achadinhos', onClick: () => onJumpToSection('catalogo-achadinhos') },
+    { label: 'Comparativo', onClick: () => onJumpToSection('comparativo') },
+    { label: 'Carlos Andrade', onClick: onOpenAuthor },
+  ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E4E0D8] bg-[#FAF9F6]/95 backdrop-blur-md">
@@ -49,11 +46,11 @@ export function Header({
           aria-label="Navegação principal"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#57534C]"
         >
-          {NAV_ITEMS.map((item) => (
+          {navActions.map((item) => (
             <button
-              key={item.target}
+              key={item.label}
               type="button"
-              onClick={() => handleLinkClick(item.target)}
+              onClick={item.onClick}
               className="editorial-link whitespace-nowrap shrink-0 cursor-pointer hover:text-[#181715] transition-colors"
             >
               {item.label}
@@ -83,11 +80,10 @@ export function Header({
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="border-t border-[#E4E0D8] bg-[#FAF9F6] md:hidden">
           <nav aria-label="Navegação móvel" className="flex flex-col gap-1 px-6 py-4">
-            {isReaderOpen && (
+            {isSubPageOpen && (
               <button
                 type="button"
                 onClick={() => {
@@ -99,11 +95,14 @@ export function Header({
                 Voltar à capa
               </button>
             )}
-            {NAV_ITEMS.map((item) => (
+            {navActions.map((item) => (
               <button
-                key={item.target}
+                key={item.label}
                 type="button"
-                onClick={() => handleLinkClick(item.target)}
+                onClick={() => {
+                  setMobileOpen(false);
+                  item.onClick();
+                }}
                 className="flex min-h-[44px] items-center border-b border-[#EFECE5] text-left text-sm font-medium text-[#181715] last:border-b-0"
               >
                 {item.label}

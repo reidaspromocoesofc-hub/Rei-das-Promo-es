@@ -1,7 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { getCategoryBySlug } from './data/categories';
 import { HERO_REVIEW, REVIEWS } from './data/reviews';
 import type { CategoryFilter } from './data/site';
+import {
+  applyAuthorSeo,
+  applyCategorySeo,
+  applyHomeSeo,
+  applyReviewSeo,
+} from './lib/seo';
+import { AuthorPage } from './components/AuthorPage';
 import { CatalogSection } from './components/CatalogSection';
+import { CategoryPage } from './components/CategoryPage';
 import { CommunityModal } from './components/CommunityModal';
 import { CommunitySection } from './components/CommunitySection';
 import { ComparisonSection } from './components/ComparisonSection';
@@ -12,16 +21,37 @@ import { ReviewReader } from './components/ReviewReader';
 
 const SAVED_STORAGE_KEY = 'rdp_saved_reviews_v1';
 
-function readSlugFromHash(): string | null {
+type RouteState =
+  | { view: 'home' }
+  | { view: 'review'; slug: string }
+  | { view: 'author' }
+  | { view: 'category'; slug: string };
+
+function parseHashRoute(): RouteState {
   const hash = window.location.hash;
   if (hash.startsWith('#/review/')) {
-    return decodeURIComponent(hash.replace('#/review/', '').trim()) || null;
+    const slug = decodeURIComponent(hash.replace('#/review/', '').trim());
+    if (slug) return { view: 'review', slug };
   }
-  return null;
+  if (hash === '#/autor/carlos-andrade' || hash.startsWith('#/autor/')) {
+    return { view: 'author' };
+  }
+  if (hash.startsWith('#/categoria/')) {
+    const slug = decodeURIComponent(hash.replace('#/categoria/', '').trim());
+    if (slug) return { view: 'category', slug };
+  }
+  return { view: 'home' };
+}
+
+function toCategorySlug(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
 }
 
 export default function App() {
-  const [activeSlug, setActiveSlug] = useState<string | null>(() => readSlugFromHash());
+  const [route, setRoute] = useState<RouteState>(() => parseHashRoute());
   const [activeCategory, setActiveCategory] = useState<CategoryFilter | 'Salvos'>('Todos');
   const [kindFilter, setKindFilter] = useState<'Todos' | 'Review' | 'Achadinho'>('Todos');
   const [communityOpen, setCommunityOpen] = useState(false);
@@ -38,18 +68,45 @@ export default function App() {
   });
 
   useEffect(() => {
-    const handleHashChange = () => setActiveSlug(readSlugFromHash());
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    const onHash = () => setRoute(parseHashRoute());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
   useEffect(() => {
     try {
       window.localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedIds));
     } catch {
-      // Ignore storage quota errors
+      // Ignore quota errors
     }
   }, [savedIds]);
+
+  const activeReview = useMemo(
+    () =>
+      route.view === 'review'
+        ? REVIEWS.find((r) => r.slug === route.slug) ?? null
+        : null,
+    [route]
+  );
+
+  const activeCategoryMeta = useMemo(
+    () => (route.view === 'category' ? getCategoryBySlug(route.slug) : null),
+    [route]
+  );
+
+  // Atualiza SEO e Schema.org JSON-LD conforme a rota ativa
+  useEffect(() => {
+    if (activeReview) {
+      applyReviewSeo(activeReview, toCategorySlug(activeReview.category));
+    } else if (route.view === 'author') {
+      applyAuthorSeo(REVIEWS.length);
+    } else if (activeCategoryMeta) {
+      const count = REVIEWS.filter((r) => r.category === activeCategoryMeta.name).length;
+      applyCategorySeo(activeCategoryMeta, count);
+    } else {
+      applyHomeSeo(REVIEWS.length);
+    }
+  }, [activeReview, activeCategoryMeta, route.view]);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -58,27 +115,33 @@ export default function App() {
     }, 2400);
   }, []);
 
-  const activeReview = useMemo(
-    () => (activeSlug ? REVIEWS.find((r) => r.slug === activeSlug) ?? null : null),
-    [activeSlug]
-  );
-
   const indexHighlights = useMemo(
-    () =>
-      REVIEWS.filter((r) => r.id !== HERO_REVIEW.id && r.featured).slice(0, 4),
+    () => REVIEWS.filter((r) => r.id !== HERO_REVIEW.id && r.featured).slice(0, 4),
     []
   );
 
   const handleOpenReview = useCallback((slug: string) => {
     window.location.hash = `#/review/${encodeURIComponent(slug)}`;
-    setActiveSlug(slug);
+    setRoute({ view: 'review', slug });
+  }, []);
+
+  const handleOpenAuthor = useCallback(() => {
+    window.location.hash = '#/autor/carlos-andrade';
+    setRoute({ view: 'author' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenCategory = useCallback((slug: string) => {
+    window.location.hash = `#/categoria/${encodeURIComponent(slug)}`;
+    setRoute({ view: 'category', slug });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const handleNavigateHome = useCallback(() => {
     if (window.location.hash) {
       window.history.pushState(null, '', window.location.pathname + window.location.search);
     }
-    setActiveSlug(null);
+    setRoute({ view: 'home' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
@@ -99,34 +162,17 @@ export default function App() {
         setKindFilter('Todos');
       }
 
-      if (activeSlug) {
+      if (route.view !== 'home') {
         if (window.location.hash) {
           window.history.pushState(null, '', window.location.pathname + window.location.search);
         }
-        setActiveSlug(null);
+        setRoute({ view: 'home' });
         window.setTimeout(() => scrollToElement(actualId), 40);
       } else {
         scrollToElement(actualId);
       }
     },
-    [activeSlug, scrollToElement]
-  );
-
-  const handleFooterCategory = useCallback(
-    (category: CategoryFilter) => {
-      setActiveCategory(category);
-      setKindFilter('Todos');
-      if (activeSlug) {
-        if (window.location.hash) {
-          window.history.pushState(null, '', window.location.pathname + window.location.search);
-        }
-        setActiveSlug(null);
-        window.setTimeout(() => scrollToElement('catalogo'), 40);
-      } else {
-        scrollToElement('catalogo');
-      }
-    },
-    [activeSlug, scrollToElement]
+    [route.view, scrollToElement]
   );
 
   const handleToggleSave = useCallback(
@@ -159,8 +205,9 @@ export default function App() {
       <Header
         onNavigateHome={handleNavigateHome}
         onJumpToSection={handleJumpToSection}
+        onOpenAuthor={handleOpenAuthor}
         onOpenCommunity={() => setCommunityOpen(true)}
-        isReaderOpen={Boolean(activeReview)}
+        isSubPageOpen={route.view !== 'home'}
       />
 
       <main>
@@ -172,7 +219,29 @@ export default function App() {
             onBack={handleNavigateHome}
             onToggleSave={handleToggleSave}
             onOpenReview={handleOpenReview}
+            onOpenCategory={handleOpenCategory}
+            onOpenAuthor={handleOpenAuthor}
             onCopyAffiliate={handleCopyAffiliate}
+          />
+        ) : route.view === 'author' ? (
+          <AuthorPage
+            reviews={REVIEWS}
+            savedIds={savedIds}
+            onBack={handleNavigateHome}
+            onOpenReview={handleOpenReview}
+            onOpenCategory={handleOpenCategory}
+            onToggleSave={handleToggleSave}
+          />
+        ) : activeCategoryMeta ? (
+          <CategoryPage
+            category={activeCategoryMeta}
+            reviews={REVIEWS}
+            savedIds={savedIds}
+            onBack={handleNavigateHome}
+            onOpenReview={handleOpenReview}
+            onOpenCategory={handleOpenCategory}
+            onOpenAuthor={handleOpenAuthor}
+            onToggleSave={handleToggleSave}
           />
         ) : (
           <>
@@ -180,6 +249,8 @@ export default function App() {
               leadReview={HERO_REVIEW}
               indexHighlights={indexHighlights}
               onOpenReview={handleOpenReview}
+              onOpenAuthor={handleOpenAuthor}
+              onOpenCategory={handleOpenCategory}
             />
             <CatalogSection
               reviews={REVIEWS}
@@ -190,25 +261,23 @@ export default function App() {
               onKindFilterChange={setKindFilter}
               onToggleSave={handleToggleSave}
               onOpenReview={handleOpenReview}
+              onOpenCategory={handleOpenCategory}
+              onOpenAuthor={handleOpenAuthor}
             />
-            <ComparisonSection
-              reviews={REVIEWS}
-              onOpenReview={handleOpenReview}
-            />
+            <ComparisonSection reviews={REVIEWS} onOpenReview={handleOpenReview} />
             <CommunitySection />
           </>
         )}
       </main>
 
       <Footer
-        onSelectCategory={handleFooterCategory}
+        onOpenCategory={handleOpenCategory}
+        onOpenAuthor={handleOpenAuthor}
         onNavigateHome={handleNavigateHome}
+        onJumpToComparison={() => handleJumpToSection('comparativo')}
       />
 
-      <CommunityModal
-        open={communityOpen}
-        onClose={() => setCommunityOpen(false)}
-      />
+      <CommunityModal open={communityOpen} onClose={() => setCommunityOpen(false)} />
 
       {toast && (
         <div

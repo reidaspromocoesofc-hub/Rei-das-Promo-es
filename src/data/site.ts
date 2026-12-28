@@ -5,6 +5,13 @@ export const SITE_CONFIG = {
   domain: 'reidaspromocoes.com.br',
   amazonAffiliateTag: 'reidasprom034-20',
   copyrightYear: 2026,
+  currentUpdateDate: '2026-12-27',
+  currentUpdateFormatted: '27 dez 2026',
+  archivedStats: {
+    totalHtmlUrls: 6650,
+    totalPosts: 5387,
+    reviewCandidates: 615,
+  },
   channels: {
     whatsapp: {
       label: 'Grupo WhatsApp',
@@ -26,7 +33,7 @@ export const SITE_CONFIG = {
     },
   },
   disclosure:
-    'Transparência editorial: alguns links neste portal são links de afiliado da Amazon Brasil. Se você realizar uma compra por meio deles, o Rei das Promoções pode receber uma pequena comissão sem nenhum custo adicional para você.',
+    'Transparência editorial: todos os links e imagens clicáveis de produto direcionam para a oferta verificada na Amazon Brasil. Se você concluir uma compra por meio deles, o Rei das Promoções pode receber uma pequena comissão sem nenhum custo adicional para você.',
 } as const;
 
 export const CATEGORIES = [

@@ -83,6 +83,67 @@ function PlateIllustration({ variant }: { variant: PlateVariant }) {
           <line x1="36" y1="100" x2="144" y2="100" stroke={stroke} strokeWidth="1" strokeOpacity="0.35" />
         </svg>
       );
+    case 'airfryer':
+      return (
+        <svg viewBox="0 0 180 120" fill="none" className="w-36 h-24 text-[#181715]" aria-hidden="true">
+          <rect x="54" y="18" width="72" height="84" rx="12" stroke={stroke} strokeWidth="1.5" />
+          <line x1="54" y1="48" x2="126" y2="48" stroke={stroke} strokeWidth="1.5" />
+          <rect x="72" y="28" width="36" height="10" rx="2" stroke="#C43E1A" strokeWidth="1.5" />
+          <line x1="76" y1="62" x2="104" y2="62" stroke={stroke} strokeWidth="2" />
+          <rect x="68" y="72" width="44" height="20" rx="3" stroke={stroke} strokeWidth="1" strokeOpacity="0.45" />
+        </svg>
+      );
+    case 'stove':
+      return (
+        <svg viewBox="0 0 180 120" fill="none" className="w-36 h-24 text-[#181715]" aria-hidden="true">
+          <rect x="46" y="24" width="88" height="78" rx="3" stroke={stroke} strokeWidth="1.5" />
+          <line x1="46" y1="42" x2="134" y2="42" stroke={stroke} strokeWidth="1.5" />
+          <circle cx="64" cy="33" r="3" stroke="#C43E1A" strokeWidth="1.5" />
+          <circle cx="80" cy="33" r="3" stroke={stroke} strokeWidth="1.5" />
+          <circle cx="100" cy="33" r="3" stroke={stroke} strokeWidth="1.5" />
+          <circle cx="116" cy="33" r="3" stroke={stroke} strokeWidth="1.5" />
+          <rect x="58" y="54" width="64" height="36" rx="2" stroke={stroke} strokeWidth="1.25" />
+          <line x1="66" y1="50" x2="114" y2="50" stroke={stroke} strokeWidth="1.5" />
+        </svg>
+      );
+    case 'ac-portable':
+      return (
+        <svg viewBox="0 0 180 120" fill="none" className="w-36 h-24 text-[#181715]" aria-hidden="true">
+          <rect x="60" y="18" width="60" height="82" rx="6" stroke={stroke} strokeWidth="1.5" />
+          <line x1="72" y1="30" x2="108" y2="30" stroke="#C43E1A" strokeWidth="1.5" />
+          <line x1="72" y1="38" x2="108" y2="38" stroke={stroke} strokeWidth="1.25" />
+          <rect x="74" y="54" width="32" height="30" rx="2" stroke={stroke} strokeWidth="1" strokeOpacity="0.45" />
+          <circle cx="72" cy="104" r="3" stroke={stroke} strokeWidth="1.5" />
+          <circle cx="108" cy="104" r="3" stroke={stroke} strokeWidth="1.5" />
+        </svg>
+      );
+    case 'razor':
+      return (
+        <svg viewBox="0 0 180 120" fill="none" className="w-36 h-24 text-[#181715]" aria-hidden="true">
+          <rect x="64" y="24" width="52" height="18" rx="4" stroke="#C43E1A" strokeWidth="1.5" />
+          <line x1="72" y1="30" x2="108" y2="30" stroke={stroke} strokeWidth="1" />
+          <line x1="72" y1="36" x2="108" y2="36" stroke={stroke} strokeWidth="1" />
+          <rect x="85" y="42" width="10" height="58" rx="5" stroke={stroke} strokeWidth="1.5" />
+        </svg>
+      );
+    case 'smartphone':
+      return (
+        <svg viewBox="0 0 180 120" fill="none" className="w-36 h-24 text-[#181715]" aria-hidden="true">
+          <rect x="66" y="16" width="48" height="88" rx="8" stroke={stroke} strokeWidth="1.5" />
+          <circle cx="80" cy="34" r="5" stroke="#C43E1A" strokeWidth="1.5" />
+          <circle cx="80" cy="48" r="5" stroke={stroke} strokeWidth="1.5" />
+          <line x1="82" y1="94" x2="98" y2="94" stroke={stroke} strokeWidth="1.5" strokeOpacity="0.5" />
+        </svg>
+      );
+    case 'intercom':
+      return (
+        <svg viewBox="0 0 180 120" fill="none" className="w-36 h-24 text-[#181715]" aria-hidden="true">
+          <rect x="44" y="40" width="92" height="40" rx="16" stroke={stroke} strokeWidth="1.5" />
+          <circle cx="72" cy="60" r="10" stroke="#C43E1A" strokeWidth="1.5" />
+          <line x1="94" y1="54" x2="120" y2="54" stroke={stroke} strokeWidth="1.5" />
+          <line x1="94" y1="66" x2="114" y2="66" stroke={stroke} strokeWidth="1.5" />
+        </svg>
+      );
     case 'baby-huggies':
     case 'baby-monica':
       return (
