@@ -1,0 +1,6 @@
+{
+  "name": "Rei das Promoções",
+  "description": "Análises completas, guias de compra e achadinhos selecionados com links verificados de afiliados.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
