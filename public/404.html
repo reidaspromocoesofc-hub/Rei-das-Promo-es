@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Página não encontrada (404) — Rei das Promoções</title>
+    <meta
+      name="description"
+      content="Esta página não existe mais. Volte para a página inicial do Rei das Promoções e encontre análises e ofertas atuais."
+    />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #faf9f6;
+        color: #181715;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main { max-width: 640px; }
+      .kicker {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #b45309;
+      }
+      h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 12px 0; }
+      p { font-size: 16px; line-height: 1.6; color: #57534e; }
+      .attempted {
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        word-break: break-all;
+        color: #78716c;
+      }
+      a.home {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 24px;
+        padding: 14px 24px;
+        border-radius: 6px;
+        background: #181715;
+        color: #faf9f6;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a.home:hover { background: #292524; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="kicker">Erro 404 · Página não encontrada</p>
+      <h1>Esta página não existe mais</h1>
+      <p>
+        O endereço que você acessou pode ter sido removido, atualizado ou
+        digitado com algum erro. Volte para a página inicial e encontre as
+        análises e ofertas atuais do Rei das Promoções.
+      </p>
+      <p class="attempted" id="attempted" hidden></p>
+      <a class="home" href="/">⌂ Home — ir para a página inicial</a>
+    </main>
+    <script>
+      var attempted = window.location.pathname + window.location.hash;
+      if (attempted && attempted !== "/") {
+        var el = document.getElementById("attempted");
+        el.textContent = "Endereço solicitado: " + attempted;
+        el.hidden = false;
+      }
+    </script>
+  </body>
+</html>
