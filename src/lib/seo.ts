@@ -64,56 +64,74 @@ export function applyReviewSeo(review: ReviewItem, categorySlug: string) {
   const title = `${review.shortTitle} — ${SITE_CONFIG.name}`;
   applyBaseMeta(title, review.summary.slice(0, 158));
 
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: window.location.origin },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: review.category,
+          item: `${window.location.origin}/#/categoria/${categorySlug}`,
+        },
+        { '@type': 'ListItem', position: 3, name: review.shortTitle },
+      ],
+    },
+    {
+      '@type': 'Review',
+      name: review.title,
+      reviewBody: review.verdict,
+      datePublished: review.datePublished,
+      dateModified: review.updatedDate,
+      inLanguage: 'pt-BR',
+      author: {
+        '@type': 'Person',
+        name: AUTHOR_CARLOS.name,
+        jobTitle: AUTHOR_CARLOS.role,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE_CONFIG.name,
+      },
+      itemReviewed: {
+        '@type': 'Product',
+        name: review.shortTitle,
+        category: review.category,
+        sku: review.asin,
+        mpn: review.modelCode,
+        offers: {
+          '@type': 'Offer',
+          url: review.affiliateUrl,
+          availability: 'https://schema.org/InStock',
+        },
+      },
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: review.rating,
+        bestRating: 10,
+        worstRating: 1,
+      },
+    },
+  ];
+
+  if (review.faq && review.faq.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: review.faq.map((entry) => ({
+        '@type': 'Question',
+        name: entry.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: entry.answer,
+        },
+      })),
+    });
+  }
+
   setJsonLd({
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Início', item: window.location.origin },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: review.category,
-            item: `${window.location.origin}/#/categoria/${categorySlug}`,
-          },
-          { '@type': 'ListItem', position: 3, name: review.shortTitle },
-        ],
-      },
-      {
-        '@type': 'Review',
-        name: review.title,
-        reviewBody: review.verdict,
-        datePublished: review.datePublished,
-        dateModified: review.updatedDate,
-        inLanguage: 'pt-BR',
-        author: {
-          '@type': 'Person',
-          name: AUTHOR_CARLOS.name,
-          jobTitle: AUTHOR_CARLOS.role,
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: SITE_CONFIG.name,
-        },
-        itemReviewed: {
-          '@type': 'Product',
-          name: review.shortTitle,
-          category: review.category,
-          offers: {
-            '@type': 'Offer',
-            url: review.affiliateUrl,
-            availability: 'https://schema.org/InStock',
-          },
-        },
-        reviewRating: {
-          '@type': 'Rating',
-          ratingValue: review.rating,
-          bestRating: 10,
-          worstRating: 1,
-        },
-      },
-    ],
+    '@graph': graph,
   });
 }
 

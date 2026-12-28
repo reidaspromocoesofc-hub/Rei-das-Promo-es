@@ -82,6 +82,37 @@ export function ReviewReader({
     [allReviews, review.id]
   );
 
+  const comparisonItems = useMemo(
+    () =>
+      review.comparisonSlugs
+        .map((slug) => allReviews.find((item) => item.slug === slug))
+        .filter((item): item is ReviewItem => Boolean(item)),
+    [allReviews, review.comparisonSlugs]
+  );
+
+  const tocEntries = useMemo(() => {
+    const entries: { id: string; label: string }[] = review.sections.map((section) => ({
+      id: section.id,
+      label: section.heading,
+    }));
+    if (comparisonItems.length > 0) {
+      entries.push({ id: 'comparativo-direto', label: 'Comparativo direto' });
+    }
+    entries.push({ id: 'pros-contras', label: 'Prós, contras e para quem é' });
+    entries.push({ id: 'ficha-tecnica', label: 'Ficha técnica' });
+    if (review.buyingChecklist.length > 0) {
+      entries.push({ id: 'checklist-compra', label: 'Checklist antes de comprar' });
+    }
+    if (review.faq.length > 0) {
+      entries.push({ id: 'faq', label: 'Perguntas frequentes' });
+    }
+    return entries;
+  }, [comparisonItems.length, review.buyingChecklist.length, review.faq.length, review.sections]);
+
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   // Conjunto compartilhado garante que cada produto relacionado seja linkado uma única vez no corpo
   const usedContextualSlugs = new Set<string>();
 
@@ -155,6 +186,10 @@ export function ReviewReader({
             <span>{review.kind}</span>
             <span aria-hidden="true">·</span>
             <span>{review.readTime} de leitura</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono text-[11px] tabular-nums text-[#57534C]">
+              {review.modelCode}
+            </span>
           </div>
 
           <h1 className="mt-4 font-serif text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.1] tracking-tight text-[#181715]">
@@ -187,7 +222,8 @@ export function ReviewReader({
             <div>
               <span className="font-medium text-[#181715]">Atualizado em {review.updatedFormatted}</span>
               <span className="block text-[11px] text-[#706B63]">
-                Publicado originalmente em {review.dateFormatted}
+                Publicado originalmente em {review.dateFormatted} · ASIN{' '}
+                <span className="font-mono tabular-nums">{review.asin}</span>
               </span>
             </div>
           </div>
@@ -211,11 +247,41 @@ export function ReviewReader({
                 </span>
               </a>
               <figcaption className="mt-3 text-xs italic text-[#706B63]">
-                Fig. {review.indexLabel} — Clique na imagem para abrir {review.shortTitle} diretamente na {review.storeName}.
+                Fig. {review.indexLabel} ({review.modelCode}) — Clique na imagem para abrir {review.shortTitle} diretamente na {review.storeName} (ASIN {review.asin}).
               </figcaption>
             </figure>
 
-            {/* Long-form prose with drop cap & contextual auto-links */}
+            {/* Sumário Rápido */}
+            {tocEntries.length > 0 && (
+              <nav
+                aria-label="Sumário rápido do review"
+                className="mt-10 border-y border-[#E4E0D8] py-5"
+              >
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#706B63]">
+                  Sumário rápido
+                </p>
+                <ol className="mt-3 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
+                  {tocEntries.map((entry, idx) => (
+                    <li key={entry.id}>
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection(entry.id)}
+                        className="group flex items-baseline gap-2.5 text-left text-sm text-[#3B3833] transition-colors hover:text-[#C43E1A] cursor-pointer"
+                      >
+                        <span className="font-mono text-xs tabular-nums text-[#C43E1A] shrink-0">
+                          {String(idx + 1).padStart(2, '0')}.
+                        </span>
+                        <span className="group-hover:underline underline-offset-4">
+                          {entry.label}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+
+            {/* Opening prose with drop cap */}
             <div className="mt-10 max-w-[68ch] space-y-6 text-[16px] leading-[1.78] text-[#2B2926]">
               {review.paragraphs.map((paragraph, idx) => (
                 <ContextualText
@@ -229,7 +295,114 @@ export function ReviewReader({
               ))}
             </div>
 
-            <section className="mt-12 border-t border-[#E4E0D8] pt-8">
+            {/* Deep H2 Chapters */}
+            {review.sections.length > 0 && (
+              <div className="mt-12 space-y-11">
+                {review.sections.map((section) => (
+                  <section
+                    key={section.id}
+                    id={section.id}
+                    className="scroll-mt-24 border-t border-[#EFECE5] pt-8"
+                  >
+                    <h2 className="font-serif text-2xl font-medium leading-snug text-[#181715]">
+                      {section.heading}
+                    </h2>
+                    <div className="mt-4 max-w-[68ch] space-y-5 text-[16px] leading-[1.78] text-[#2B2926]">
+                      {section.paragraphs.map((paragraph, pIdx) => (
+                        <ContextualText
+                          key={pIdx}
+                          text={paragraph}
+                          dictionary={contextualDict}
+                          usedSlugs={usedContextualSlugs}
+                          onOpenReview={onOpenReview}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            )}
+
+            {/* Inline Comparison Table */}
+            {comparisonItems.length > 0 && (
+              <section
+                id="comparativo-direto"
+                className="scroll-mt-24 mt-12 border-t border-[#E4E0D8] pt-8"
+              >
+                <h2 className="font-serif text-2xl font-medium text-[#181715]">
+                  Comparativo direto com alternativas
+                </h2>
+                <p className="mt-2 max-w-[64ch] text-sm leading-relaxed text-[#57534C]">
+                  Veja como {review.shortTitle} se posiciona frente a outros modelos analisados no acervo antes de fechar o pedido.
+                </p>
+
+                <div className="mt-6 overflow-x-auto border-y border-[#E4E0D8]">
+                  <table className="w-full min-w-[580px] border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-[#E4E0D8] text-[11px] font-mono uppercase tracking-[0.08em] text-[#706B63]">
+                        <th className="py-3 pr-4 font-normal">Modelo</th>
+                        <th className="py-3 px-4 font-normal">Nota</th>
+                        <th className="py-3 px-4 font-normal">Código / Versão</th>
+                        <th className="py-3 px-4 font-normal">Melhor para</th>
+                        <th className="py-3 pl-4 text-right font-normal">Oferta</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#EFECE5]">
+                      {[review, ...comparisonItems].map((item, idx) => {
+                        const isCurrent = idx === 0;
+                        return (
+                          <tr
+                            key={item.id}
+                            className={isCurrent ? 'bg-[#F4F1EB]/70' : undefined}
+                          >
+                            <td className="py-3.5 pr-4 align-top">
+                              {isCurrent ? (
+                                <span className="font-semibold text-[#181715]">
+                                  {item.shortTitle}
+                                  <span className="block text-[11px] font-normal text-[#C43E1A]">
+                                    Em leitura
+                                  </span>
+                                </span>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenReview(item.slug)}
+                                  className="text-left font-medium text-[#181715] hover:text-[#C43E1A] hover:underline underline-offset-4 cursor-pointer"
+                                >
+                                  {item.shortTitle}
+                                </button>
+                              )}
+                            </td>
+                            <td className="py-3.5 px-4 align-top font-mono tabular-nums text-[#181715]">
+                              {item.rating.toFixed(1).replace('.', ',')}
+                            </td>
+                            <td className="py-3.5 px-4 align-top font-mono text-xs text-[#57534C]">
+                              {item.modelCode}
+                            </td>
+                            <td className="py-3.5 px-4 align-top text-xs leading-relaxed text-[#57534C]">
+                              {item.idealFor}
+                            </td>
+                            <td className="py-3.5 pl-4 align-top text-right whitespace-nowrap">
+                              <a
+                                href={item.affiliateUrl}
+                                target="_blank"
+                                rel="noopener noreferrer sponsored"
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-[#C43E1A] hover:underline underline-offset-4"
+                              >
+                                Amazon
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                              </a>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            <section id="principais-destaques" className="mt-12 border-t border-[#E4E0D8] pt-8">
               <h2 className="font-serif text-2xl font-medium text-[#181715]">
                 Principais destaques
               </h2>
@@ -248,37 +421,59 @@ export function ReviewReader({
               </ul>
             </section>
 
-            <section className="mt-12 grid grid-cols-1 gap-8 border-t border-[#E4E0D8] pt-8 md:grid-cols-2">
-              <div>
-                <h2 className="flex items-center gap-2 font-serif text-xl font-medium text-[#181715]">
-                  <ThumbsUp className="h-4 w-4 text-[#14532D]" />
-                  Pontos positivos
-                </h2>
-                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#3B3833]">
-                  {review.pros.map((pro, idx) => (
-                    <li key={idx} className="border-b border-[#EFECE5] pb-3 last:border-b-0">
-                      {pro}
-                    </li>
-                  ))}
-                </ul>
+            {/* Pros, Cons & Honest Recommendation Block */}
+            <section id="pros-contras" className="scroll-mt-24 mt-12 border-t border-[#E4E0D8] pt-8">
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <div>
+                  <h2 className="flex items-center gap-2 font-serif text-xl font-medium text-[#181715]">
+                    <ThumbsUp className="h-4 w-4 text-[#14532D]" />
+                    Pontos positivos
+                  </h2>
+                  <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#3B3833]">
+                    {review.pros.map((pro, idx) => (
+                      <li key={idx} className="border-b border-[#EFECE5] pb-3 last:border-b-0">
+                        {pro}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h2 className="flex items-center gap-2 font-serif text-xl font-medium text-[#181715]">
+                    <ThumbsDown className="h-4 w-4 text-[#9A3412]" />
+                    Pontos de atenção
+                  </h2>
+                  <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#3B3833]">
+                    {review.cons.map((con, idx) => (
+                      <li key={idx} className="border-b border-[#EFECE5] pb-3 last:border-b-0">
+                        {con}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              <div>
-                <h2 className="flex items-center gap-2 font-serif text-xl font-medium text-[#181715]">
-                  <ThumbsDown className="h-4 w-4 text-[#9A3412]" />
-                  Pontos de atenção
-                </h2>
-                <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#3B3833]">
-                  {review.cons.map((con, idx) => (
-                    <li key={idx} className="border-b border-[#EFECE5] pb-3 last:border-b-0">
-                      {con}
-                    </li>
-                  ))}
-                </ul>
+              <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[#EFECE5] pt-8 md:grid-cols-2">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#14532D]">
+                    Para quem é indicado
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#2B2926]">
+                    {review.idealFor}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#9A3412]">
+                    Quando evitar
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#2B2926]">
+                    {review.notRecommendedFor}
+                  </p>
+                </div>
               </div>
             </section>
 
-            <section className="mt-12 border-t border-[#E4E0D8] pt-8">
+            <section id="ficha-tecnica" className="scroll-mt-24 mt-12 border-t border-[#E4E0D8] pt-8">
               <h2 className="font-serif text-2xl font-medium text-[#181715]">
                 Ficha técnica resumida
               </h2>
@@ -297,8 +492,36 @@ export function ReviewReader({
               </dl>
             </section>
 
+            {/* Buying Checklist */}
+            {review.buyingChecklist.length > 0 && (
+              <section
+                id="checklist-compra"
+                className="scroll-mt-24 mt-12 border-t border-[#E4E0D8] pt-8"
+              >
+                <h2 className="font-serif text-2xl font-medium text-[#181715]">
+                  Checklist antes de comprar
+                </h2>
+                <p className="mt-2 max-w-[64ch] text-sm leading-relaxed text-[#57534C]">
+                  Conferências rápidas na página da {review.storeName} para evitar erro de versão, voltagem ou incompatibilidade.
+                </p>
+                <ol className="mt-5 divide-y divide-[#EFECE5] border-y border-[#EFECE5]">
+                  {review.buyingChecklist.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="flex gap-3.5 py-3.5 text-sm leading-relaxed text-[#2B2926]"
+                    >
+                      <span className="font-mono text-xs tabular-nums text-[#C43E1A] pt-0.5 shrink-0">
+                        {String(idx + 1).padStart(2, '0')}.
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
             {review.faq && review.faq.length > 0 && (
-              <section className="mt-12 border-t border-[#E4E0D8] pt-8">
+              <section id="faq" className="scroll-mt-24 mt-12 border-t border-[#E4E0D8] pt-8">
                 <h2 className="font-serif text-2xl font-medium text-[#181715]">
                   Perguntas frequentes
                 </h2>
@@ -431,14 +654,23 @@ export function ReviewReader({
                 >
                   {review.shortTitle}
                 </a>
+                <p className="mt-1.5 font-mono text-[11px] tabular-nums text-[#706B63]">
+                  {review.modelCode} · ASIN {review.asin}
+                </p>
                 <p className="mt-3 text-sm leading-relaxed text-[#57534C]">
                   {review.verdict}
                 </p>
               </div>
 
-              <div className="mt-5 border-t border-[#EFECE5] pt-4 text-xs leading-relaxed text-[#57534C]">
-                <span className="font-semibold text-[#181715]">Ideal para: </span>
-                {review.idealFor}
+              <div className="mt-5 space-y-2.5 border-t border-[#EFECE5] pt-4 text-xs leading-relaxed text-[#57534C]">
+                <div>
+                  <span className="font-semibold text-[#181715]">Ideal para: </span>
+                  {review.idealFor}
+                </div>
+                <div>
+                  <span className="font-semibold text-[#9A3412]">Evite se: </span>
+                  {review.notRecommendedFor}
+                </div>
               </div>
 
               <div className="mt-6 flex flex-col gap-2.5">
@@ -472,6 +704,7 @@ export function ReviewReader({
               </div>
 
               <p className="mt-5 border-t border-[#EFECE5] pt-4 text-[11px] leading-relaxed text-[#706B63]">
+                Link direto verificado na Amazon Brasil (tag {SITE_CONFIG.amazonAffiliateTag}).{' '}
                 {SITE_CONFIG.disclosure}
               </p>
             </div>

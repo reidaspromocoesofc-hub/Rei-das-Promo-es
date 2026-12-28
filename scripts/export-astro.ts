@@ -37,6 +37,8 @@ function run() {
       `shortTitle: ${yamlEscape(review.shortTitle)}`,
       `slug: ${yamlEscape(review.slug)}`,
       `author: ${yamlEscape(review.authorId)}`,
+      `asin: ${yamlEscape(review.asin)}`,
+      `modelCode: ${yamlEscape(review.modelCode)}`,
       `category: ${yamlEscape(review.category)}`,
       `kind: ${yamlEscape(review.kind)}`,
       `pubDate: ${yamlEscape(review.datePublished)}`,
@@ -49,17 +51,28 @@ function run() {
       review.image ? `coverImage: ${yamlEscape(review.image)}` : null,
       `description: ${yamlEscape(review.summary)}`,
       `verdict: ${yamlEscape(review.verdict)}`,
+      `idealFor: ${yamlEscape(review.idealFor)}`,
+      `notRecommendedFor: ${yamlEscape(review.notRecommendedFor)}`,
       `keywords: ${JSON.stringify(review.keywords)}`,
+      `comparisonSlugs: ${JSON.stringify(review.comparisonSlugs)}`,
       `relatedSlugs: ${JSON.stringify(relatedSlugs)}`,
+      `buyingChecklist: ${JSON.stringify(review.buyingChecklist)}`,
+      `faq: ${JSON.stringify(review.faq)}`,
       '---',
       '',
     ]
       .filter((line) => line !== null)
       .join('\n');
 
-    const body = [
-      ...review.paragraphs,
+    const sectionBlocks = review.sections.flatMap((section) => [
       '',
+      `## ${section.heading}`,
+      ...section.paragraphs.flatMap((paragraph) => [paragraph, '']),
+    ]);
+
+    const body = [
+      ...review.paragraphs.flatMap((paragraph) => [paragraph, '']),
+      ...sectionBlocks,
       '## Principais destaques',
       ...review.highlights.map((h) => `- ${h}`),
       '',
@@ -69,6 +82,24 @@ function run() {
       '## Pontos de atenção',
       ...review.cons.map((c) => `- ${c}`),
       '',
+      '## Para quem é indicado e quando evitar',
+      `- **Ideal para:** ${review.idealFor}`,
+      `- **Quando evitar:** ${review.notRecommendedFor}`,
+      '',
+      '## Ficha técnica resumida',
+      '| Especificação | Detalhe |',
+      '| --- | --- |',
+      ...review.specs.map((spec) => `| ${spec.label} | ${spec.value} |`),
+      '',
+      '## Checklist antes de comprar',
+      ...review.buyingChecklist.map((item, idx) => `${idx + 1}. ${item}`),
+      '',
+      ...(review.faq.length > 0
+        ? [
+            '## Perguntas frequentes',
+            ...review.faq.flatMap((entry) => [`### ${entry.question}`, entry.answer, '']),
+          ]
+        : []),
       '## Dica prática de uso',
       review.usageTips,
       '',

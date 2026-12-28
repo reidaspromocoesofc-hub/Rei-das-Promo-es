@@ -18,7 +18,10 @@
       "Tech": 350,
       "Ferramentas": 269,
       "Outros": 3251
-    }
+    },
+    "revitalizedNow": 27,
+    "affiliateFormat": "https://www.amazon.com.br/dp/{ASIN}?tag=reidasprom034-20",
+    "lastRevitalizedAt": "2026-12-27"
   },
   "posts": [
     {
@@ -27,7 +30,9 @@
       "category": "Bebê",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "fralda-turma-da-monica-baby-a-melhor-para-bebes-em-2026-review-e-dicas-de-uso",
@@ -35,7 +40,9 @@
       "category": "Bebê",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "airfryer-electrolux-12l-por-rita-lobo-review-completa",
@@ -43,7 +50,9 @@
       "category": "Casa",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "airfryer-philips-walita-ri9252-91-review-completa",
@@ -51,7 +60,9 @@
       "category": "Casa",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "airfryer-philips-walita-serie-1000-xl-review-completa",
@@ -59,7 +70,9 @@
       "category": "Casa",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "colchao-casal-emma-original-vale-a-pena",
@@ -67,7 +80,9 @@
       "category": "Casa",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "fogao-electrolux-preto-e-bom-mesmo",
@@ -75,7 +90,9 @@
       "category": "Casa",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "geladeira-electrolux-480l-vale-a-pena",
@@ -83,7 +100,9 @@
       "category": "Casa",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "lava-e-seca-philco-11kg-vale-a-pena",
@@ -91,7 +110,9 @@
       "category": "Casa",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "liquidificador-philips-walita-serie-5000-vale-a-pena-2",
@@ -99,7 +120,9 @@
       "category": "Casa",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "philco-12000btus-vale-a-pena",
@@ -107,7 +130,9 @@
       "category": "Casa",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "escova-de-dente-eletrica-oral-b-io2-vale-a-pena",
@@ -115,7 +140,9 @@
       "category": "Cuidados",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "gillette-mach3-sensitive-uma-carga-indispensavel",
@@ -123,7 +150,9 @@
       "category": "Cuidados",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "omegafor-plus-o-melhor-suplemento-de-omega-3",
@@ -131,7 +160,9 @@
       "category": "Cuidados",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "nintendo-switch-bundle-super-mario-wonder-vale-a-pena",
@@ -139,7 +170,9 @@
       "category": "Games",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "ps5-slim-digital-vale-a-pena",
@@ -147,7 +180,9 @@
       "category": "Games",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "reprodutor-remoto-playstation-portal-vale-cada-centavo",
@@ -155,7 +190,9 @@
       "category": "Games",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "iphone-15-rosa-o-que-voce-precisa-saber",
@@ -163,7 +200,9 @@
       "category": "Smartphones",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "motorola-edge-60-5g-review-completa",
@@ -171,7 +210,9 @@
       "category": "Smartphones",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "motorola-edge-60-pro-vale-a-pena",
@@ -179,7 +220,9 @@
       "category": "Smartphones",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "acer-nitro-v15-review-completo-vale-a-pena",
@@ -187,7 +230,9 @@
       "category": "Tech",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "airpods-4-com-cancelamento-ativo-de-ruido-vale-a-pena",
@@ -195,7 +240,9 @@
       "category": "Tech",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "asus-tuf-b650m-e-review-completa",
@@ -203,7 +250,9 @@
       "category": "Tech",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "intercomunicador-mcsb-y10-vale-a-pena",
@@ -211,7 +260,9 @@
       "category": "Tech",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "notebook-asus-tuf-gaming-a15-e-bom-mesmo",
@@ -219,7 +270,9 @@
       "category": "Tech",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "notebook-lenovo-loq-e-15iax9e-vale-a-pena",
@@ -227,7 +280,9 @@
       "category": "Tech",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "roku-streaming-stick-review-completo-e-guia-de-compra-2026",
@@ -235,7 +290,9 @@
       "category": "Tech",
       "priority": "restaurado",
       "status": "restaurado",
-      "revitalizedDepth": "raso-precisa-aprofundar"
+      "revitalizedDepth": "aprofundado",
+      "affiliateFormat": "canonical-dp-asin",
+      "amazonTag": "reidasprom034-20"
     },
     {
       "slug": "bebe-reborn-boneca-pode-dar-banho-review-completo-2025",
