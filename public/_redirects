@@ -1,0 +1,3 @@
+# URLs que não existem mais caem na página 404 (com botão Home).
+# Arquivos reais do site (index, assets) têm precedência sobre esta regra.
+/* /404.html 404
